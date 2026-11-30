@@ -8,7 +8,6 @@ export const site = {
     city: "Großraum Hamburg",
 };
 
-// TODO: confirm this is the final production domain (see TODO.md).
 export const siteUrl = "https://him-schneider.de";
 
 export const siteDescription =
