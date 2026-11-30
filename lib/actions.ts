@@ -110,6 +110,9 @@ export async function sendContactMessage(
     const { error: autoReplyError } = await resend.emails.send({
         from: process.env.RESEND_FROM_EMAIL || "HIM - Schneider Kontaktformular <onboarding@resend.dev>",
         to: email,
+        // Replies to the confirmation should reach the business inbox, not the
+        // sending address, which may not be a real mailbox.
+        replyTo: site.email,
         subject: `Ihre Anfrage bei ${site.name}`,
         text: [
             "Guten Tag,",
