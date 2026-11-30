@@ -14,9 +14,6 @@ open items come up — it's not meant to be a static document.
       **Datenschutzerklärung** (`app/(site)/datenschutz/page.tsx`) — likely
       the Hamburgische Beauftragte für Datenschutz und Informationsfreiheit,
       needs confirming. Drafted with that authority, assuming a Hamburg seat.
-- [ ] Confirm final domain (`him-schneider.de`) and contact email
-      (`t.schneider@him-schneider.de`) — both currently best-guess in
-      `data/site.ts`, not yet verified by the client.
 - [ ] Confirm display name "HIM - Schneider" is correct/final.
 - [ ] All site copy in `data/site.ts` is AI-written placeholder text based on
       the client's LinkedIn profile, so none of it is a confirmed fact. It must
@@ -37,6 +34,16 @@ open items come up — it's not meant to be a static document.
 
 ## Launch checklist (technical)
 
+- [x] Domain confirmed by client: he owns `him-schneider.de` and pays
+      Google monthly for it (most likely Google Workspace, which also runs
+      `t.schneider@him-schneider.de`).
+- [ ] Find out where the DNS is managed: Google Workspace admin console, or
+      Squarespace (Google Domains moved there in 2023). Get access or do it
+      together on a call (tentatively Sat 12 Dec).
+- [ ] Add `him-schneider.de` + `www` in Vercel (Project → Domains) and set the
+      records Vercel shows (usually A `@` → `76.76.21.21`, CNAME `www` →
+      `cname.vercel-dns.com`). **Do not touch the MX records** — they carry
+      the client's email.
 - [ ] Verify `him-schneider.de` as a sending domain in
       [resend.com/domains](https://resend.com/domains) (add the DNS records
       Resend provides).
