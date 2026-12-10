@@ -97,7 +97,7 @@ export const services = [
 export const imageTextSection = {
     eyebrow: "Einsatzgebiet",
     title: "Vor Ort im Großraum Hamburg",
-    text: "Ob Werft, Industriehalle oder Montageprojekt — wir arbeiten dort, wo Sie uns brauchen. On-site im Großraum Hamburg, flexibel und zuverlässig.",
+    text: "Ob Werft, Industriehalle oder Montageprojekt — wir arbeiten dort, wo Sie uns brauchen. Vor Ort im Großraum Hamburg, flexibel und zuverlässig.",
     paragraphs: [
         "Werften stellen besondere Anforderungen: enge Termine, wechselnde Einsatzorte und enge Abstimmung mit anderen Gewerken.",
         "HIM bringt die nötige Erfahrung mit und unterstützt Sie dort, wo Kapazitäten oder Spezialwissen fehlen.",
@@ -145,7 +145,7 @@ export const faqs = [
     },
     {
         q: "Arbeiten Sie direkt vor Ort?",
-        a: "Ja, alle Leistungen werden on-site ausgeführt — auf der Werft, in der Halle oder am Montageort.",
+        a: "Ja, alle Leistungen werden vor Ort ausgeführt — auf der Werft, in der Halle oder am Montageort.",
     },
 ];
 
