@@ -89,7 +89,7 @@ export async function sendContactMessage(
             "",
             message,
         ]
-            .filter(Boolean)
+            .filter((line) => line !== null)
             .join("\n"),
     });
 

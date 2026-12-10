@@ -6,10 +6,11 @@ open items come up — it's not meant to be a static document.
 ## Waiting on client (info requested by email)
 
 - [ ] Full legal name, street address, and city/postal code for
-      **Impressum** (`app/(site)/impressum/page.tsx`) — currently
-      `[PLACEHOLDER]`.
-- [ ] Umsatzsteuer-ID (if any) and Handelsregister details (if registered)
-      for Impressum.
+      **Impressum** and **Datenschutz** — fill in `legal` in `data/site.ts`
+      (currently `[PLACEHOLDER]`; both pages read from it).
+- [ ] Umsatzsteuer-ID (if any) and Handelsregister details (if registered):
+      fill in `legal.vatId` / `legal.commercialRegister` in `data/site.ts`, or
+      set them to `null` to hide the section.
 - [ ] Confirm the responsible data-protection supervisory authority for
       **Datenschutzerklärung** (`app/(site)/datenschutz/page.tsx`) — likely
       the Hamburgische Beauftragte für Datenschutz und Informationsfreiheit,
@@ -55,6 +56,10 @@ open items come up — it's not meant to be a static document.
 - [ ] Remove/unset `CONTACT_TO_EMAIL` in both `.env.local` and Vercel
       before go-live, so real submissions go to
       `t.schneider@him-schneider.de` instead of the personal test inbox.
+- [ ] **Turn off noindex**: set `allowIndexing = true` in `data/site.ts`
+      (the site is `noindex` until then; robots.txt is deliberately open so
+      crawlers can see it). Then check the page source no longer has
+      `<meta name="robots" content="noindex">`.
 - [ ] Fill in Impressum/Datenschutz placeholders once client data arrives
       (see above). The `launch-ready` CI job stays red until they're gone.
 - [ ] Have a lawyer or legal text generator review the drafted

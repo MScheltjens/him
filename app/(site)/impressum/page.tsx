@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { Container } from "@/components/ui/container";
-import { site } from "@/data/site";
+import { legal, site } from "@/data/site";
 
 export const metadata: Metadata = {
     title: `Impressum | ${site.name}`,
@@ -16,11 +16,11 @@ export default function ImpressumPage() {
                 <section className="space-y-2">
                     <h2 className="text-lg font-semibold tracking-tight text-foreground">Angaben gemäß § 5 DDG</h2>
                     <p className="text-sm leading-7 text-muted-foreground">
-                        [PLACEHOLDER: Vollständiger Name des Anbieters]
+                        {legal.owner}
                         <br />
-                        [PLACEHOLDER: Straße und Hausnummer]
+                        {legal.street}
                         <br />
-                        [PLACEHOLDER: PLZ und Ort]
+                        {legal.postalCity}
                     </p>
                 </section>
 
@@ -33,26 +33,28 @@ export default function ImpressumPage() {
                     </p>
                 </section>
 
-                <section className="space-y-2">
-                    <h2 className="text-lg font-semibold tracking-tight text-foreground">Umsatzsteuer-ID</h2>
-                    <p className="text-sm leading-7 text-muted-foreground">
-                        [PLACEHOLDER: Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG, falls vorhanden]
-                    </p>
-                </section>
+                {legal.vatId && (
+                    <section className="space-y-2">
+                        <h2 className="text-lg font-semibold tracking-tight text-foreground">Umsatzsteuer-ID</h2>
+                        <p className="text-sm leading-7 text-muted-foreground">
+                            Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: {legal.vatId}
+                        </p>
+                    </section>
+                )}
 
-                <section className="space-y-2">
-                    <h2 className="text-lg font-semibold tracking-tight text-foreground">Handelsregister</h2>
-                    <p className="text-sm leading-7 text-muted-foreground">
-                        [PLACEHOLDER: Registergericht und Registernummer, falls im Handelsregister eingetragen]
-                    </p>
-                </section>
+                {legal.commercialRegister && (
+                    <section className="space-y-2">
+                        <h2 className="text-lg font-semibold tracking-tight text-foreground">Handelsregister</h2>
+                        <p className="text-sm leading-7 text-muted-foreground">{legal.commercialRegister}</p>
+                    </section>
+                )}
 
                 <section className="space-y-2">
                     <h2 className="text-lg font-semibold tracking-tight text-foreground">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
                     <p className="text-sm leading-7 text-muted-foreground">
-                        [PLACEHOLDER: Vollständiger Name]
+                        {legal.owner}
                         <br />
-                        [PLACEHOLDER: Anschrift wie oben]
+                        {legal.street}, {legal.postalCity}
                     </p>
                 </section>
 

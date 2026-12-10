@@ -8,7 +8,30 @@ export const site = {
     city: "Großraum Hamburg",
 };
 
+// Legal details for Impressum and Datenschutz: the single place to fill in once
+// the client confirms them. `[PLACEHOLDER` values keep the `launch-ready` CI job
+// red. Set `vatId` / `commercialRegister` to `null` if the client has none; the
+// matching Impressum section is then hidden.
+export const legal: {
+    owner: string;
+    street: string;
+    postalCity: string;
+    vatId: string | null;
+    commercialRegister: string | null;
+} = {
+    owner: "[PLACEHOLDER: Vollständiger Name des Anbieters]",
+    street: "[PLACEHOLDER: Straße und Hausnummer]",
+    postalCity: "[PLACEHOLDER: PLZ und Ort]",
+    vatId: "[PLACEHOLDER: Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG]",
+    commercialRegister: "[PLACEHOLDER: Registergericht und Registernummer]",
+};
+
 export const siteUrl = "https://him-schneider.de";
+
+// Master switch for search engines. Keep `false` until launch; flip to `true`
+// on go-live. Drives the `noindex` meta tag in `app/layout.tsx`. robots.txt
+// stays open on purpose, otherwise crawlers would never see the noindex.
+export const allowIndexing = false;
 
 export const siteDescription =
     "Technische Reinigung, Zuarbeit im Maschinenbau und Transportarbeiten auf Werften im Großraum Hamburg.";
@@ -35,7 +58,7 @@ export const footerLinks = [
 export const hero = {
     badge: "Großraum Hamburg · Vor Ort",
     title: "Industrie- und Montageservice",
-    titleHighlight: "für Großraum Hamburg",
+    titleHighlight: "für den Großraum Hamburg",
     text: "Technische Reinigung, Zuarbeit im Maschinenbau und Transportarbeiten auf Werften — zuverlässig, flexibel und direkt vor Ort.",
     primaryCta: "Jetzt Kontakt aufnehmen",
     secondaryCta: "Leistungen ansehen",
@@ -92,7 +115,7 @@ export const services = [
 export const imageTextSection = {
     eyebrow: "Einsatzgebiet",
     title: "Vor Ort im Großraum Hamburg",
-    text: "Ob Werft, Industriehalle oder Montageprojekt — wir arbeiten dort, wo Sie uns brauchen. On-site im Großraum Hamburg, flexibel und zuverlässig.",
+    text: "Ob Werft, Industriehalle oder Montageprojekt — wir arbeiten dort, wo Sie uns brauchen. Vor Ort im Großraum Hamburg, flexibel und zuverlässig.",
     paragraphs: [
         "Werften stellen besondere Anforderungen: enge Termine, wechselnde Einsatzorte und enge Abstimmung mit anderen Gewerken.",
         "HIM bringt die nötige Erfahrung mit und unterstützt Sie dort, wo Kapazitäten oder Spezialwissen fehlen.",
@@ -140,7 +163,7 @@ export const faqs = [
     },
     {
         q: "Arbeiten Sie direkt vor Ort?",
-        a: "Ja, alle Leistungen werden on-site ausgeführt — auf der Werft, in der Halle oder am Montageort.",
+        a: "Ja, alle Leistungen werden vor Ort ausgeführt — auf der Werft, in der Halle oder am Montageort.",
     },
 ];
 
