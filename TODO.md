@@ -55,6 +55,10 @@ open items come up — it's not meant to be a static document.
 - [ ] Remove/unset `CONTACT_TO_EMAIL` in both `.env.local` and Vercel
       before go-live, so real submissions go to
       `t.schneider@him-schneider.de` instead of the personal test inbox.
+- [ ] **Turn off noindex**: set `allowIndexing = true` in `data/site.ts`
+      (the site is `noindex` until then; robots.txt is deliberately open so
+      crawlers can see it). Then check the page source no longer has
+      `<meta name="robots" content="noindex">`.
 - [ ] Fill in Impressum/Datenschutz placeholders once client data arrives
       (see above). The `launch-ready` CI job stays red until they're gone.
 - [ ] Have a lawyer or legal text generator review the drafted
