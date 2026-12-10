@@ -1,6 +1,9 @@
-import { ctaSection } from "@/data/site";
+import Link from "next/link";
 
-import { Button } from "../ui/button";
+import { ctaSection } from "@/data/site";
+import { cn } from "@/lib/utils";
+
+import { buttonVariants } from "../ui/button";
 import { Container } from "../ui/container";
 
 export function Cta() {
@@ -20,9 +23,9 @@ export function Cta() {
                                 {ctaSection.text}
                             </p>
                         </div>
-                        <Button size="lg" className="px-6 text-base">
+                        <Link href="/#kontakt" className={cn(buttonVariants({ size: "lg" }), "px-6 text-base")}>
                             {ctaSection.cta}
-                        </Button>
+                        </Link>
                     </div>
                 </div>
             </Container>

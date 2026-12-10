@@ -10,6 +10,11 @@ export const site = {
 
 export const siteUrl = "https://him-schneider.de";
 
+// Master switch for search engines. Keep `false` until launch; flip to `true`
+// on go-live. Drives the `noindex` meta tag in `app/layout.tsx`. robots.txt
+// stays open on purpose, otherwise crawlers would never see the noindex.
+export const allowIndexing = false;
+
 export const siteDescription =
     "Technische Reinigung, Zuarbeit im Maschinenbau und Transportarbeiten auf Werften im Großraum Hamburg.";
 
@@ -35,7 +40,7 @@ export const footerLinks = [
 export const hero = {
     badge: "Großraum Hamburg · Vor Ort",
     title: "Industrie- und Montageservice",
-    titleHighlight: "für Großraum Hamburg",
+    titleHighlight: "für den Großraum Hamburg",
     text: "Technische Reinigung, Zuarbeit im Maschinenbau und Transportarbeiten auf Werften — zuverlässig, flexibel und direkt vor Ort.",
     primaryCta: "Jetzt Kontakt aufnehmen",
     secondaryCta: "Leistungen ansehen",
