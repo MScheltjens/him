@@ -6,10 +6,11 @@ open items come up — it's not meant to be a static document.
 ## Waiting on client (info requested by email)
 
 - [ ] Full legal name, street address, and city/postal code for
-      **Impressum** (`app/(site)/impressum/page.tsx`) — currently
-      `[PLACEHOLDER]`.
-- [ ] Umsatzsteuer-ID (if any) and Handelsregister details (if registered)
-      for Impressum.
+      **Impressum** and **Datenschutz** — fill in `legal` in `data/site.ts`
+      (currently `[PLACEHOLDER]`; both pages read from it).
+- [ ] Umsatzsteuer-ID (if any) and Handelsregister details (if registered):
+      fill in `legal.vatId` / `legal.commercialRegister` in `data/site.ts`, or
+      set them to `null` to hide the section.
 - [ ] Confirm the responsible data-protection supervisory authority for
       **Datenschutzerklärung** (`app/(site)/datenschutz/page.tsx`) — likely
       the Hamburgische Beauftragte für Datenschutz und Informationsfreiheit,
