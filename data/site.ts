@@ -8,6 +8,24 @@ export const site = {
     city: "Großraum Hamburg",
 };
 
+// Legal details for Impressum and Datenschutz: the single place to fill in once
+// the client confirms them. `[PLACEHOLDER` values keep the `launch-ready` CI job
+// red. Set `vatId` / `commercialRegister` to `null` if the client has none; the
+// matching Impressum section is then hidden.
+export const legal: {
+    owner: string;
+    street: string;
+    postalCity: string;
+    vatId: string | null;
+    commercialRegister: string | null;
+} = {
+    owner: "[PLACEHOLDER: Vollständiger Name des Anbieters]",
+    street: "[PLACEHOLDER: Straße und Hausnummer]",
+    postalCity: "[PLACEHOLDER: PLZ und Ort]",
+    vatId: "[PLACEHOLDER: Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG]",
+    commercialRegister: "[PLACEHOLDER: Registergericht und Registernummer]",
+};
+
 export const siteUrl = "https://him-schneider.de";
 
 // Master switch for search engines. Keep `false` until launch; flip to `true`
