@@ -40,7 +40,8 @@ open items come up — it's not meant to be a static document.
       `t.schneider@him-schneider.de`).
 - [ ] Find out where the DNS is managed: Google Workspace admin console, or
       Squarespace (Google Domains moved there in 2023). Get access or do it
-      together on a call (tentatively Sat 12 Dec).
+      together on a call (the one planned for Sat 12 Dec did not happen; a new
+      date still needs to be set).
 - [ ] Add `him-schneider.de` + `www` in Vercel (Project → Domains) and set the
       records Vercel shows (usually A `@` → `76.76.21.21`, CNAME `www` →
       `cname.vercel-dns.com`). **Do not touch the MX records** — they carry
