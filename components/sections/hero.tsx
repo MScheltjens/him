@@ -20,13 +20,13 @@ export function Hero() {
                     className="absolute inset-0 h-full w-full object-cover object-right-bottom"
                 />
             </picture>
-            <Container className="relative z-10 py-10 sm:py-20">
-                <div className="space-y-6 sm:space-y-8">
+            <Container className="relative z-10 py-10 sm:py-20 short:py-6">
+                <div className="space-y-6 sm:space-y-8 short:space-y-5">
                     <Badge className="bg-primary px-4 py-1.5 text-xs uppercase tracking-[0.18em] text-primary-foreground">
                         {hero.badge}
                     </Badge>
-                    <div className="space-y-5">
-                        <h1 className="max-w-3xl font-semibold tracking-tight text-secondary text-4xl md:text-5xl lg:text-7xl">
+                    <div className="space-y-5 short:space-y-4">
+                        <h1 className="max-w-3xl font-semibold tracking-tight text-secondary text-4xl md:text-5xl lg:text-7xl short:text-6xl">
                             {hero.title} <br /> <span className="text-primary lg:whitespace-nowrap">{hero.titleHighlight}</span>
                         </h1>
                         <p className="max-w-2xl text-lg leading-8 text-muted-foreground sm:text-xl">
