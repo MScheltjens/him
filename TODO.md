@@ -3,82 +3,87 @@
 Running list of what's still needed before/around launch. Add to this as new
 open items come up — it's not meant to be a static document.
 
-## Waiting on client (info requested by email)
+## Go-live in short
 
-- [ ] Full legal name, street address, and city/postal code for
-      **Impressum** and **Datenschutz** — fill in `legal` in `data/site.ts`
-      (currently `[PLACEHOLDER]`; both pages read from it).
-- [ ] Umsatzsteuer-ID (if any) and Handelsregister details (if registered):
-      fill in `legal.vatId` / `legal.commercialRegister` in `data/site.ts`, or
-      set them to `null` to hide the section.
-- [ ] Confirm the responsible data-protection supervisory authority for
-      **Datenschutzerklärung** (`app/(site)/datenschutz/page.tsx`) — likely
-      the Hamburgische Beauftragte für Datenschutz und Informationsfreiheit,
-      needs confirming. Drafted with that authority, assuming a Hamburg seat.
-- [ ] Confirm display name "HIM - Schneider" is correct/final.
-- [ ] All site copy in `data/site.ts` is AI-written placeholder text based on
-      the client's LinkedIn profile, so none of it is a confirmed fact. It must
-      come from or be approved by the client: tagline, about text, services, service area,
-      strengths, FAQ, the "seit März 2024" dates and the hero metrics.
-- [ ] Real phone number — `+49 40 12345678` in `data/site.ts` is a placeholder
-      (shown in the contact section and Impressum, and in the JSON-LD).
-- [ ] Legal form (Einzelunternehmen, GmbH, ...) — decides what the Impressum
-      must state, and whether "Geschäftsführer" in `data/site.ts` is correct.
-- [ ] Real project/business photos to replace the Unsplash stock imagery in
-      `data/images.ts`, if the client has any.
-      The gallery copy is now neutral and labels them as Symbolbilder; with
-      real photos, it can go back to presenting them as references.
-- [ ] Full postal address, once confirmed, should be added to the
-      `LocalBusiness` JSON-LD in `app/layout.tsx` (currently omits `address`
-      since it's not confirmed yet — search engines weight this).
+Everything below can be done before the client data arrives, except where noted.
 
-## Launch checklist (technical)
+**Before the meeting (us)**
 
-- [x] Domain confirmed by client: he owns `him-schneider.de` and pays
-      Google monthly for it (most likely Google Workspace, which also runs
-      `t.schneider@him-schneider.de`).
-- [ ] Find out where the DNS is managed: Google Workspace admin console, or
-      Squarespace (Google Domains moved there in 2023). Get access or do it
-      together on a call (tentatively Sat 12 Dec).
-- [ ] Add `him-schneider.de` + `www` in Vercel (Project → Domains) and set the
-      records Vercel shows (usually A `@` → `76.76.21.21`, CNAME `www` →
-      `cname.vercel-dns.com`). **Do not touch the MX records** — they carry
-      the client's email.
-- [ ] Verify `him-schneider.de` as a sending domain in
-      [resend.com/domains](https://resend.com/domains) (add the DNS records
-      Resend provides).
-- [ ] Once verified, set `RESEND_FROM_EMAIL` (e.g.
-      `HIM - Schneider Kontaktformular <kontakt@him-schneider.de>`) in
-      Vercel production env vars.
-- [ ] Add `RESEND_API_KEY` to Vercel (Production, and Preview if previews
-      should send real emails).
-- [ ] Remove/unset `CONTACT_TO_EMAIL` in both `.env.local` and Vercel
-      before go-live, so real submissions go to
-      `t.schneider@him-schneider.de` instead of the personal test inbox.
-- [ ] **Turn off noindex**: set `allowIndexing = true` in `data/site.ts`
-      (the site is `noindex` until then; robots.txt is deliberately open so
-      crawlers can see it). Then check the page source no longer has
-      `<meta name="robots" content="noindex">`.
-- [ ] Fill in Impressum/Datenschutz placeholders once client data arrives
-      (see above). The `launch-ready` CI job stays red until they're gone.
-- [ ] Have a lawyer or legal text generator review the drafted
-      Datenschutzerklärung (hosting, contact form, analytics), and check the
-      data-processing agreements with Vercel and Resend. Confirm both are
-      still listed at dataprivacyframework.gov.
-- [x] Add a `Sitemap` directive to `app/robots.ts` and generate
-      `app/sitemap.ts` (both read `siteUrl`, so they follow the domain).
-- [ ] Remove the "Diese Seite ist ein Platzhalter" footnote from both legal
-      pages once they're complete.
+- [ ] Vercel: confirm the plan is Pro (Hobby is non-commercial only).
+- [ ] Vercel: add `him-schneider.de` and `www` (Project → Domains) and note the
+      records it shows.
+- [ ] Resend: add `him-schneider.de` at
+      [resend.com/domains](https://resend.com/domains) and note the DNS records,
+      so all records can be entered in one go.
+- [ ] Vercel env (Production): set `RESEND_API_KEY` (Preview too if previews
+      should send). Make sure `CONTACT_TO_EMAIL` is unset.
+- [ ] Vercel: enable Web Analytics (Project → Analytics).
+
+**In the meeting (client)**
+
+- [ ] DNS access. The nameservers are `ns-cloud-b*.googledomains.com`, so look
+      first at Squarespace Domains (took over Google Domains), signing in with
+      the client's Google account, otherwise the Google Workspace admin console.
+- [ ] Enter the Vercel and Resend records. **Do not touch the existing MX and
+      SPF records on the root domain**, they carry the client's email.
+- [ ] Collect the data listed under "Waiting on client".
+
+**Go-live (one PR, only `data/site.ts`)**
+
+- [ ] Fill in `site.phone` and `legal`.
+- [ ] Set `allowIndexing = true`.
+- [ ] Check that the `launch-ready` job is green, then merge.
+- [ ] Set `RESEND_FROM_EMAIL` in Vercel (once Resend shows the domain as
+      verified), e.g.
+      `HIM - Schneider Kontaktformular <kontakt@him-schneider.de>`, and redeploy.
+
+**After go-live**
+
+- [ ] Check the page source has no `noindex` meta tag.
+- [ ] Test the form end to end (arrives in the client inbox, reply-to works,
+      auto-reply not in spam).
+- [ ] Check favicon and link preview.
 - [ ] Make `launch-ready` a required check in the "Protect main" ruleset.
-- [ ] Check the Vercel plan: Hobby is non-commercial only; a client site needs Pro.
-- [ ] After go-live, test the form on production end to end (delivery to the
-      client inbox, reply-to, auto-reply not in spam).
-- [ ] Confirm `siteUrl` in `data/site.ts` (`https://him-schneider.de`, used
-      for `metadataBase`, Open Graph, and JSON-LD in `app/layout.tsx`) matches
-      the real production domain once deployed.
-- [ ] Enable Web Analytics for the project in the Vercel dashboard
-      (Project → Analytics) — the `@vercel/analytics` package is wired up
-      in `app/layout.tsx` but won't collect data until this is turned on.
+
+## Waiting on client
+
+Impressum and Datenschutz read from `legal` in `data/site.ts`.
+
+- [ ] Full legal name, street, postal code and city.
+- [ ] Real phone number (`+49 40 12345678` is a placeholder; shown in the contact
+      section, Impressum, Datenschutz and JSON-LD).
+- [ ] Legal form (Einzelunternehmen, GmbH, ...): decides what the Impressum must
+      state, and whether "Geschäftsführer" in the copy is correct.
+- [ ] Umsatzsteuer-ID and Handelsregister, or "none" (set to `null` to hide).
+- [ ] Confirm the contact email `t.schneider@him-schneider.de` receives mail.
+- [ ] Confirm the business seat is in Hamburg (the Datenschutz text names the
+      Hamburg supervisory authority).
+- [ ] Display name: the logo says "HIM Schneider", titles and copy say
+      "HIM - Schneider".
+- [ ] Approve or replace the site copy in `data/site.ts`. It is AI-written from
+      the LinkedIn profile: tagline, about text, services, service area,
+      strengths, FAQ, "seit März 2024" and hero metrics.
+- [ ] Own photos for gallery and banner, if any (now Unsplash, labelled as
+      Symbolbilder).
+- [ ] May the postal address also go into the `LocalBusiness` JSON-LD in
+      `app/layout.tsx`? Helps local search.
+
+## Other open items (not blocking go-live)
+
+- [ ] Have a lawyer or legal text generator review the Datenschutzerklärung and
+      check the data-processing agreements with Vercel and Resend (both still
+      listed at dataprivacyframework.gov).
+- [ ] Bump `packageManager` to pnpm 12.10.0 or later: `pnpm audit` reports a
+      critical advisory for the pinned 12.8.1.
+- [ ] No DMARC record on the domain yet; consider adding one with the other DNS
+      records.
+
+## Done
+
+- [x] Domain confirmed: the client owns `him-schneider.de`; mail runs on Google
+      (MX records point to Google). The domain has no website records yet.
+- [x] `Sitemap` directive in `app/robots.ts` and `app/sitemap.ts`.
+- [x] Logo, favicons, social preview image and hero skyline.
 
 ## Client action items (outside the codebase)
 

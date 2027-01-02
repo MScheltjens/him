@@ -10,8 +10,8 @@ export const site = {
 };
 
 // Legal details for Impressum and Datenschutz: the single place to fill in once
-// the client confirms them. `[PLACEHOLDER` values keep the `launch-ready` CI job
-// red. Set `vatId` / `commercialRegister` to `null` if the client has none; the
+// the client confirms them. The bracketed placeholder values keep the
+// `launch-ready` CI job red. Set `vatId` / `commercialRegister` to `null` if the client has none; the
 // matching Impressum section is then hidden.
 export const legal: {
     owner: string;
