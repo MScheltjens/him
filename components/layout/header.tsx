@@ -4,7 +4,7 @@ import { Menu } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
-import { navigation, site } from "@/data/site";
+import { navigation } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 import { Button, buttonVariants } from "../ui/button";
@@ -18,8 +18,8 @@ export function Header() {
     return (
         <header className="sticky top-0 z-40 border-b border-border/80 bg-background/90 backdrop-blur">
             <Container className="flex h-16 items-center justify-between">
-                <Link href="/" className="flex h-full min-w-0 items-center py-2">
-                    <LogoMark name={site.name} tagline={site.tagline} className="min-w-0" />
+                <Link href="/" className="flex shrink-0 items-center">
+                    <LogoMark />
                 </Link>
 
                 {/* Desktop Navigation */}
@@ -43,7 +43,7 @@ export function Header() {
                             <SheetHeader>
                                 <SheetTitle asChild>
                                     <Link href="/" className="flex h-full items-center py-2" onClick={() => setOpen(false)}>
-                                        <LogoMark name={site.name} compact />
+                                        <LogoMark />
                                     </Link>
                                 </SheetTitle>
                             </SheetHeader>

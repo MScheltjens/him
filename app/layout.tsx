@@ -6,7 +6,6 @@ import { Inter } from "next/font/google";
 
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
-import { heroImage, unsplashUrl } from "@/data/images";
 import { site, siteDescription, siteTitle, siteUrl } from "@/data/site";
 
 const inter = Inter({
@@ -26,20 +25,11 @@ export const metadata: Metadata = {
         siteName: site.name,
         locale: "de_DE",
         type: "website",
-        images: [
-            {
-                url: unsplashUrl(heroImage.id, 1200),
-                width: 1200,
-                height: 630,
-                alt: heroImage.alt,
-            },
-        ],
     },
     twitter: {
         card: "summary_large_image",
         title: siteTitle,
         description: siteDescription,
-        images: [unsplashUrl(heroImage.id, 1200)],
     },
 };
 
