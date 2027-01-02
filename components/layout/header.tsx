@@ -25,7 +25,7 @@ export function Header() {
                 {/* Desktop Navigation */}
                 <nav className="hidden items-center gap-8 lg:flex">
                     {navigation.items.map((item) => (
-                        <Link key={item.label} href={item.href} className="text-sm font-medium text-foreground transition hover:text-primary">
+                        <Link key={item.label} href={item.href} className="relative py-1 text-sm font-medium text-foreground transition after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-accent after:transition-transform hover:text-accent hover:after:scale-x-100 focus-visible:after:scale-x-100">
                             {item.label}
                         </Link>
                     ))}
@@ -53,7 +53,7 @@ export function Header() {
                                         key={item.label}
                                         href={item.href}
                                         onClick={() => setOpen(false)}
-                                        className="text-sm font-medium text-foreground transition hover:text-primary"
+                                        className="text-sm font-medium text-foreground transition hover:text-accent"
                                     >
                                         {item.label}
                                     </Link>

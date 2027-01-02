@@ -30,7 +30,7 @@ export function SectionHeading({
                 )}
             >
                 {title}
-                <span className="text-primary">&nbsp;.</span>
+                <span className="text-primary">.</span>
             </h2>
             {text ? (
                 <p
