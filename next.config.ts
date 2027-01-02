@@ -5,7 +5,7 @@ import type { NextConfig } from "next";
 
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 
-// Basic hardening for every response. HTTPS (HSTS) is handled by Vercel.
+// Basic hardening for every response. HTTPS (HSTS) is handled by Netlify.
 const securityHeaders = [
   // Don't let browsers guess content types.
   { key: "X-Content-Type-Options", value: "nosniff" },
