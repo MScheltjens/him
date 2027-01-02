@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
         short_name: "HIM Schneider",
         description: siteDescription,
         start_url: "/",
-        display: "standalone",
+        display: "browser",
         background_color: "#15314a",
         theme_color: "#15314a",
         icons: [
