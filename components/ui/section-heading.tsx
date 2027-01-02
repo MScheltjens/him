@@ -20,7 +20,7 @@ export function SectionHeading({
                         inverted ? "text-logo-teal" : "text-secondary",
                     )}
                 >
-                    ◆ {eyebrow}
+                    <span className="text-accent">◆</span> {eyebrow}
                 </p>
             ) : null}
             <h2
@@ -30,7 +30,7 @@ export function SectionHeading({
                 )}
             >
                 {title}
-                <span className="text-primary">.</span>
+                <span className="text-accent">.</span>
             </h2>
             {text ? (
                 <p
