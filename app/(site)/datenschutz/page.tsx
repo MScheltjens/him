@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { Container } from "@/components/ui/container";
-import { site } from "@/data/site";
+import { legal, site } from "@/data/site";
 
 export const metadata: Metadata = {
     title: `Datenschutzerklärung | ${site.name}`,
@@ -16,11 +16,11 @@ export default function DatenschutzPage() {
                 <section className="space-y-2">
                     <h2 className="text-lg font-semibold tracking-tight text-foreground">1. Verantwortlicher</h2>
                     <p className="text-sm leading-7 text-muted-foreground">
-                        [PLACEHOLDER: Vollständiger Name des Anbieters]
+                        {legal.owner}
                         <br />
-                        [PLACEHOLDER: Straße und Hausnummer]
+                        {legal.street}
                         <br />
-                        [PLACEHOLDER: PLZ und Ort]
+                        {legal.postalCity}
                         <br />
                         Telefon: {site.phone}
                         <br />

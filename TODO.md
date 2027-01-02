@@ -6,17 +6,15 @@ open items come up — it's not meant to be a static document.
 ## Waiting on client (info requested by email)
 
 - [ ] Full legal name, street address, and city/postal code for
-      **Impressum** (`app/(site)/impressum/page.tsx`) — currently
-      `[PLACEHOLDER]`.
-- [ ] Umsatzsteuer-ID (if any) and Handelsregister details (if registered)
-      for Impressum.
+      **Impressum** and **Datenschutz** — fill in `legal` in `data/site.ts`
+      (currently `[PLACEHOLDER]`; both pages read from it).
+- [ ] Umsatzsteuer-ID (if any) and Handelsregister details (if registered):
+      fill in `legal.vatId` / `legal.commercialRegister` in `data/site.ts`, or
+      set them to `null` to hide the section.
 - [ ] Confirm the responsible data-protection supervisory authority for
       **Datenschutzerklärung** (`app/(site)/datenschutz/page.tsx`) — likely
       the Hamburgische Beauftragte für Datenschutz und Informationsfreiheit,
       needs confirming. Drafted with that authority, assuming a Hamburg seat.
-- [ ] Confirm final domain (`him-schneider.de`) and contact email
-      (`t.schneider@him-schneider.de`) — both currently best-guess in
-      `data/site.ts`, not yet verified by the client.
 - [ ] Confirm display name "HIM - Schneider" is correct/final.
 - [ ] All site copy in `data/site.ts` is AI-written placeholder text based on
       the client's LinkedIn profile, so none of it is a confirmed fact. It must
@@ -36,6 +34,16 @@ open items come up — it's not meant to be a static document.
 
 ## Launch checklist (technical)
 
+- [x] Domain confirmed by client: he owns `him-schneider.de` and pays
+      Google monthly for it (most likely Google Workspace, which also runs
+      `t.schneider@him-schneider.de`).
+- [ ] Find out where the DNS is managed: Google Workspace admin console, or
+      Squarespace (Google Domains moved there in 2023). Get access or do it
+      together on a call (tentatively Sat 12 Dec).
+- [ ] Add `him-schneider.de` + `www` in Vercel (Project → Domains) and set the
+      records Vercel shows (usually A `@` → `76.76.21.21`, CNAME `www` →
+      `cname.vercel-dns.com`). **Do not touch the MX records** — they carry
+      the client's email.
 - [ ] Verify `him-schneider.de` as a sending domain in
       [resend.com/domains](https://resend.com/domains) (add the DNS records
       Resend provides).
@@ -47,6 +55,10 @@ open items come up — it's not meant to be a static document.
 - [ ] Remove/unset `CONTACT_TO_EMAIL` in both `.env.local` and Vercel
       before go-live, so real submissions go to
       `t.schneider@him-schneider.de` instead of the personal test inbox.
+- [ ] **Turn off noindex**: set `allowIndexing = true` in `data/site.ts`
+      (the site is `noindex` until then; robots.txt is deliberately open so
+      crawlers can see it). Then check the page source no longer has
+      `<meta name="robots" content="noindex">`.
 - [ ] Fill in Impressum/Datenschutz placeholders once client data arrives
       (see above). The `launch-ready` CI job stays red until they're gone.
 - [ ] Have a lawyer or legal text generator review the drafted

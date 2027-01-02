@@ -6,7 +6,8 @@ import { Inter } from "next/font/google";
 
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
-import { site, siteDescription, siteTitle, siteUrl } from "@/data/site";
+import { heroImage, unsplashUrl } from "@/data/images";
+import { allowIndexing, site, siteDescription, siteTitle, siteUrl } from "@/data/site";
 
 const inter = Inter({
     subsets: ["latin"],
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
     metadataBase: new URL(siteUrl),
     title: siteTitle,
     description: siteDescription,
+    robots: allowIndexing ? undefined : { index: false, follow: false },
     openGraph: {
         title: siteTitle,
         description: siteDescription,

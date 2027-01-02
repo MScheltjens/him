@@ -13,7 +13,7 @@ export function Services() {
                     title={servicesSection.title}
                     text={servicesSection.text}
                 />
-                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {services.map((service) => (
                         <Card key={service.title} className="group border-concrete-200 bg-background shadow-sm transition hover:-translate-y-1 hover:shadow-lg hover:border-primary/40">
                             <CardContent className="space-y-5 p-6">
