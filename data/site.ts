@@ -3,7 +3,7 @@ import { Factory, HardHat, Mail, MapPin, Phone, Truck, Wrench } from "lucide-rea
 export const site = {
     name: "HIM - Schneider",
     tagline: "Hamburger Industrie- und Montageservice",
-    phone: "+49 40 12345678",
+    phone: "+49 1578 0692259",
     email: "t.schneider@him-schneider.de",
     city: "Großraum Hamburg",
     logoAlt: "HIM Schneider – Hamburger Industrie- und Montageservice",
@@ -14,17 +14,19 @@ export const site = {
 // `launch-ready` CI job red. Set `vatId` / `commercialRegister` to `null` if the client has none; the
 // matching Impressum section is then hidden.
 export const legal: {
+    firm: string;
     owner: string;
     street: string;
     postalCity: string;
     vatId: string | null;
     commercialRegister: string | null;
 } = {
-    owner: "[PLACEHOLDER: Vollständiger Name des Anbieters]",
-    street: "[PLACEHOLDER: Straße und Hausnummer]",
-    postalCity: "[PLACEHOLDER: PLZ und Ort]",
-    vatId: "[PLACEHOLDER: Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG]",
-    commercialRegister: "[PLACEHOLDER: Registergericht und Registernummer]",
+    firm: "HIM Schneider Hamburger Industrie- und Montageservice e.K.",
+    owner: "Thorsten Schneider",
+    street: "Nordersand 2",
+    postalCity: "20457 Hamburg",
+    vatId: "DE367312719",
+    commercialRegister: "Amtsgericht Hamburg, HRA 131252",
 };
 
 export const siteUrl = "https://him-schneider.de";
@@ -79,10 +81,10 @@ export const benefits = [
 
 export const intro = {
     eyebrow: "Über uns",
-    title: "Geschäftsführung mit Industrie-Know-how",
+    title: "Inhabergeführt mit Industrie-Know-how",
     text: "HIM steht für Hamburger Industrie- und Montageservice — selbstständig geführt seit März 2024. Wir unterstützen Werften, Industriebetriebe und Montageprojekte im Großraum Hamburg mit praxisnahen Dienstleistungen direkt vor Ort.",
     highlights: [
-        "Selbstständiger Geschäftsführer seit März 2024",
+        "Selbstständiger Inhaber seit März 2024",
         "Schwerpunkt Werften und Industrie",
         "Technische Reinigung und Montagearbeiten",
         "Transport und Zuarbeit im Maschinenbau",
@@ -127,7 +129,7 @@ export const imageTextSection = {
 export const trustSection = {
     eyebrow: "Warum HIM",
     title: "Verlässlich, flexibel, vor Ort",
-    text: "Als selbstständiger Geschäftsführer kenne ich die Anforderungen von Werften und Industriebetrieben aus der Praxis — und liefere, wenn es darauf ankommt.",
+    text: "Als selbstständiger Inhaber kenne ich die Anforderungen von Werften und Industriebetrieben aus der Praxis — und liefere, wenn es darauf ankommt.",
     items: [
         { title: "Erfahrung auf Werften", icon: HardHat },
         { title: "Schnelle Erreichbarkeit", icon: Phone },

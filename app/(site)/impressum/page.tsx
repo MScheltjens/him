@@ -16,7 +16,9 @@ export default function ImpressumPage() {
                 <section className="space-y-2">
                     <h2 className="text-lg font-semibold tracking-tight text-foreground">Angaben gemäß § 5 DDG</h2>
                     <p className="text-sm leading-7 text-muted-foreground">
-                        {legal.owner}
+                        {legal.firm}
+                        <br />
+                        Inhaber: {legal.owner}
                         <br />
                         {legal.street}
                         <br />
