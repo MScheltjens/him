@@ -8,12 +8,6 @@ export type SiteImage = {
     credit?: string;
 };
 
-export const heroImage: SiteImage = {
-    id: "1755428822965-ce3d6078abdf",
-    alt: "Industrielle Krane an einer Werft",
-    credit: "Julia Taubitz / Unsplash",
-};
-
 export const bannerImage: SiteImage = {
     id: "1697281679290-ad7be1b10682",
     alt: "Stahlproduktion in einer Industrieanlage",

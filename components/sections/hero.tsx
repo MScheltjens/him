@@ -1,27 +1,25 @@
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 
-import { heroImage } from "@/data/images";
 import { benefits, hero } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 import { Badge } from "../ui/badge";
 import { buttonVariants } from "../ui/button";
 import { Container } from "../ui/container";
-import { ThemeImage } from "../ui/theme-image";
 
 export function Hero() {
     return (
         <section className="relative flex min-h-[calc(100vh-4rem)] flex-col justify-center overflow-hidden border-b border-border">
-            <ThemeImage
-                image={heroImage}
-                fill
-                priority
-                sizes="100vw"
-                width={1920}
-                className="absolute inset-0"
-            />
-            <div className="absolute inset-0 bg-background/80 lg:bg-linear-to-r lg:from-background/40 lg:via-background/5 lg:to-transparent" />
+            <picture>
+                <source media="(min-width: 1024px)" srcSet="/images/hero-skyline-anker.svg" />
+                <img
+                    src="/images/hero-skyline.svg"
+                    alt=""
+                    fetchPriority="high"
+                    className="absolute inset-0 h-full w-full object-cover object-right-bottom"
+                />
+            </picture>
             <Container className="relative z-10 py-10 sm:py-20">
                 <div className="space-y-6 sm:space-y-8">
                     <Badge className="bg-primary px-4 py-1.5 text-xs uppercase tracking-[0.18em] text-primary-foreground">

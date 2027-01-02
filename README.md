@@ -80,7 +80,8 @@ styles/globals.css          # Tailwind v4 theme + utilities
 - **Homepage** — `app/(site)/page.tsx` composes sections in order: Hero →
   Intro → Services → Trust → Gallery → Faq → Cta → Contact → ImageBanner.
 - **Copy** — edit `data/site.ts`, not the section components.
-- **Images** — Unsplash-hosted via `data/images.ts`. New external hosts must
+- **Images** — Unsplash-hosted via `data/images.ts`, except the hero skyline
+  SVGs in `public/images/`. New external hosts must
   be added to `images.remotePatterns` in `next.config.ts`.
 - **`public/`** — logo SVGs (`logo/`) and the manifest icons. Photos are remote.
 
