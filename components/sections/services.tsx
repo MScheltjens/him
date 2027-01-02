@@ -15,13 +15,13 @@ export function Services() {
                 />
                 <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {services.map((service) => (
-                        <Card key={service.title} className="group border-concrete-200 bg-background shadow-sm transition hover:-translate-y-1 hover:shadow-lg hover:border-primary/40">
+                        <Card key={service.title} className="group border-concrete-200 bg-background shadow-sm transition hover:-translate-y-1 hover:shadow-lg hover:border-accent">
                             <CardContent className="space-y-5 p-6">
-                                <div className="inline-flex border-2 border-concrete-200 bg-concrete-50 p-3">
-                                    <service.icon className="h-6 w-6 text-concrete-700" />
+                                <div className="inline-flex border-2 border-concrete-200 bg-concrete-50 p-3 transition-colors group-hover:border-accent group-hover:bg-accent">
+                                    <service.icon className="h-6 w-6 text-concrete-700 transition-colors group-hover:text-accent-foreground" />
                                 </div>
                                 <div className="space-y-2">
-                                    <h3 className="text-xl font-semibold tracking-tight text-foreground"><span className="text-primary mr-2">◆</span>{service.title}</h3>
+                                    <h3 className="text-xl font-semibold tracking-tight text-foreground"><span className="text-accent mr-2">◆</span>{service.title}</h3>
                                     <p className="text-sm leading-7 text-muted-foreground">{service.text}</p>
                                 </div>
                             </CardContent>

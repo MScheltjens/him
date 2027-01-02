@@ -1,12 +1,14 @@
 import { hero, trustSection } from "@/data/site";
 
 import { Container } from "../ui/container";
+import { LogoWatermark } from "../ui/logo-watermark";
 import { Metric } from "../ui/metric";
 import { SectionHeading } from "../ui/section-heading";
 
 export function Trust() {
     return (
-        <section className="bg-foreground py-20 text-background sm:py-24">
+        <section className="relative isolate overflow-clip bg-foreground py-20 text-background sm:py-24">
+            <LogoWatermark className="-bottom-24 -left-40" />
             <Container className="space-y-12">
                 <div className="grid grid-cols-3 divide-x divide-logo-teal/30">
                     {hero.metrics.map((metric) => (

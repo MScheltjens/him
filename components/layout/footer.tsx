@@ -13,7 +13,7 @@ export function Footer() {
                     <Image src="/logo/logo-rund.svg" alt={site.logoAlt} width={240} height={240} />
                     <div className="flex items-center gap-5 text-sm text-muted-foreground">
                         {footerLinks.map((link) => (
-                            <Link key={link.label} href={link.href}>{link.label}</Link>
+                            <Link key={link.label} href={link.href} className="hover:text-accent">{link.label}</Link>
                         ))}
                     </div>
                 </div>
