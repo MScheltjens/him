@@ -6,6 +6,7 @@ export const site = {
     phone: "+49 40 12345678",
     email: "t.schneider@him-schneider.de",
     city: "Großraum Hamburg",
+    logoAlt: "HIM Schneider – Hamburger Industrie- und Montageservice",
 };
 
 // Legal details for Impressum and Datenschutz: the single place to fill in once
