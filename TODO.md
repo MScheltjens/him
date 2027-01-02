@@ -25,8 +25,7 @@ open items come up — it's not meant to be a static document.
 - [ ] Legal form (Einzelunternehmen, GmbH, ...) — decides what the Impressum
       must state, and whether "Geschäftsführer" in `data/site.ts` is correct.
 - [ ] Real project/business photos to replace the Unsplash stock imagery in
-      `data/images.ts`, if the client has any (also used as the Open Graph
-      share image via `app/layout.tsx` until a branded one exists).
+      `data/images.ts`, if the client has any.
       The gallery copy is now neutral and labels them as Symbolbilder; with
       real photos, it can go back to presenting them as references.
 - [ ] Full postal address, once confirmed, should be added to the

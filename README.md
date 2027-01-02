@@ -57,7 +57,7 @@ app/
 │   ├── page.tsx            # Homepage (section composition)
 │   ├── impressum/
 │   └── datenschutz/
-├── icon.tsx, apple-icon.tsx  # Generated favicons (see lib/og-icon.tsx)
+├── favicon.ico, icon.svg, apple-icon.png, opengraph-image.png
 ├── manifest.ts, robots.ts
 └── not-found.tsx
 
@@ -72,7 +72,6 @@ data/
 
 lib/
 ├── actions.ts              # sendContactMessage server action
-├── og-icon.tsx             # Shared SVG for generated app icons
 └── utils.ts                # cn() helper
 
 styles/globals.css          # Tailwind v4 theme + utilities
@@ -83,8 +82,7 @@ styles/globals.css          # Tailwind v4 theme + utilities
 - **Copy** — edit `data/site.ts`, not the section components.
 - **Images** — Unsplash-hosted via `data/images.ts`. New external hosts must
   be added to `images.remotePatterns` in `next.config.ts`.
-- **`public/`** — empty and fine for now. Icons are generated routes; images
-  are remote. Add static files here only when needed (PDFs, local assets).
+- **`public/`** — logo SVGs (`logo/`) and the manifest icons. Photos are remote.
 
 ## Styling
 
