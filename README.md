@@ -13,7 +13,7 @@ Router.
 - **Tailwind CSS v4** (CSS-first config, no `tailwind.config.*`)
 - **shadcn/ui** primitives (Radix + `lucide-react` icons)
 - **Resend** for the contact form's email delivery
-- **Vercel Analytics** (`@vercel/analytics`)
+- **Netlify** for hosting (Free plan)
 - **pnpm 12** as the package manager, **Node 24**
 
 ## Getting started
@@ -52,7 +52,7 @@ Every pull request and every push to `main` runs
 
 ```
 app/
-├── layout.tsx              # Root layout: metadata, header/footer, analytics
+├── layout.tsx              # Root layout: metadata, header/footer
 ├── (site)/                 # Route group — pages only, URLs unchanged
 │   ├── page.tsx            # Homepage (section composition)
 │   ├── impressum/
@@ -89,7 +89,7 @@ styles/globals.css          # Tailwind v4 theme + utilities
 
 Tailwind v4, CSS-first config in `styles/globals.css`. Theme tokens
 (`--background`, `--primary`, `--secondary`, `--accent`, …) implement a
-"warm concrete + harbor teal + safety orange" palette in `:root`/`.dark`,
+"warm concrete + logo navy + muted safety orange" palette in `:root`/`.dark`,
 re-exposed via `@theme inline`. Prefer semantic tokens (`bg-primary`,
 `text-muted-foreground`, …) over raw palette colors. `--radius` is `2px`
 sitewide (deliberately sharp corners).

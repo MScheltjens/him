@@ -31,10 +31,10 @@ export default function DatenschutzPage() {
                 <section className="space-y-2">
                     <h2 className="text-lg font-semibold tracking-tight text-foreground">2. Hosting und Server-Logdateien</h2>
                     <p className="text-sm leading-7 text-muted-foreground">
-                        Diese Website wird bei Vercel Inc., USA, gehostet. Beim Aufruf der Seiten verarbeitet Vercel technisch notwendige Daten, insbesondere IP-Adresse, Datum und Uhrzeit, aufgerufene Seite sowie Browsertyp. Das dient der sicheren und stabilen Bereitstellung der Website und beruht auf unserem berechtigten Interesse (Art. 6 Abs. 1 lit. f DSGVO). Die Daten werden nur so lange gespeichert, wie es für diese Zwecke erforderlich ist.
+                        Diese Website wird bei Netlify, Inc., USA, gehostet. Beim Aufruf der Seiten verarbeitet Netlify technisch notwendige Daten, insbesondere IP-Adresse, Datum und Uhrzeit, aufgerufene Seite sowie Browsertyp. Das dient der sicheren und stabilen Bereitstellung der Website und beruht auf unserem berechtigten Interesse (Art. 6 Abs. 1 lit. f DSGVO). Die Daten werden nur so lange gespeichert, wie es für diese Zwecke erforderlich ist.
                     </p>
                     <p className="text-sm leading-7 text-muted-foreground">
-                        Vercel ist unter dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO). Weitere Informationen: <a href="https://vercel.com/legal/privacy-notice" className="underline hover:text-foreground">Datenschutzhinweise von Vercel</a>.
+                        Netlify ist unter dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO). Weitere Informationen: <a href="https://www.netlify.com/privacy/" className="underline hover:text-foreground">Datenschutzhinweise von Netlify</a>.
                     </p>
                     <p className="text-sm leading-7 text-muted-foreground">
                         Schriftarten und Bilder werden über unseren Hoster ausgeliefert. Ihr Browser baut dafür keine Verbindung zu weiteren Anbietern auf.
@@ -55,21 +55,14 @@ export default function DatenschutzPage() {
                 </section>
 
                 <section className="space-y-2">
-                    <h2 className="text-lg font-semibold tracking-tight text-foreground">4. Reichweitenmessung</h2>
-                    <p className="text-sm leading-7 text-muted-foreground">
-                        Wir nutzen Vercel Web Analytics, um zu verstehen, wie unsere Website genutzt wird. Dabei werden keine Cookies gesetzt. Besucher werden nur über einen aus der Anfrage gebildeten Hash-Wert unterschieden, der nach einem Tag verfällt, sodass keine Verfolgung über mehrere Tage oder Websites möglich ist. Rechtsgrundlage ist unser berechtigtes Interesse an der Verbesserung unseres Angebots (Art. 6 Abs. 1 lit. f DSGVO).
-                    </p>
-                </section>
-
-                <section className="space-y-2">
-                    <h2 className="text-lg font-semibold tracking-tight text-foreground">5. Ihre Rechte</h2>
+                    <h2 className="text-lg font-semibold tracking-tight text-foreground">4. Ihre Rechte</h2>
                     <p className="text-sm leading-7 text-muted-foreground">
                         Sie haben jederzeit das Recht auf Auskunft, Berichtigung, Löschung oder Einschränkung der Verarbeitung Ihrer bei uns gespeicherten personenbezogenen Daten sowie ein Widerspruchsrecht gegen die Verarbeitung und ein Recht auf Datenübertragbarkeit. Bei Fragen wenden Sie sich bitte an die oben genannte Kontaktadresse.
                     </p>
                 </section>
 
                 <section className="space-y-2">
-                    <h2 className="text-lg font-semibold tracking-tight text-foreground">6. Beschwerderecht bei der Aufsichtsbehörde</h2>
+                    <h2 className="text-lg font-semibold tracking-tight text-foreground">5. Beschwerderecht bei der Aufsichtsbehörde</h2>
                     <p className="text-sm leading-7 text-muted-foreground">
                         Sie können sich bei einer Datenschutz-Aufsichtsbehörde beschweren. Für uns zuständig ist:<br />
                         Der Hamburgische Beauftragte für Datenschutz und Informationsfreiheit<br />
