@@ -50,7 +50,7 @@ Single-page marketing site (German-language, industrial services business "HIM" 
 
 Tailwind v4, CSS-first config in `styles/globals.css` (no `tailwind.config.*`). Key points when touching styles:
 
-- Theme tokens (`--background`, `--primary`, `--secondary`, `--accent`, etc.) are defined as a "warm concrete + harbor teal + safety orange" palette in `:root`/`.dark`, then re-exposed via `@theme inline` for Tailwind utility generation. Prefer the semantic tokens (`bg-primary`, `text-muted-foreground`, ...) over raw palette colors.
+- Theme tokens (`--background`, `--primary`, `--secondary`, `--accent`, etc.) are defined as a "warm concrete + harbor teal + safety orange" palette, with the logo navy (`--brand-navy`) for text and headings, in `:root`/`.dark`, then re-exposed via `@theme inline` for Tailwind utility generation. Prefer the semantic tokens (`bg-primary`, `text-muted-foreground`, ...) over raw palette colors.
 - `--radius` is set to `2px` sitewide (deliberately sharp/industrial corners) — don't reintroduce rounded defaults.
 - Reusable utility classes are defined in `@layer utilities` in `globals.css`: `.container-page`, `.section-padding`, `.surface-soft`/`.surface-elevated`, `.section-divider`, `.brand-gradient`, `.accent-gradient`, `.hero-grid`. Use these instead of re-implementing the same patterns inline.
 - Legacy `blue-*` Tailwind utilities are remapped to the harbor teal palette for compatibility — new code should use `harbor-*`/semantic tokens directly rather than `blue-*`.
