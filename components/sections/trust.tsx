@@ -8,7 +8,7 @@ export function Trust() {
     return (
         <section className="bg-foreground py-20 text-background sm:py-24">
             <Container className="space-y-12">
-                <div className="grid grid-cols-3 divide-x divide-primary/30">
+                <div className="grid grid-cols-3 divide-x divide-logo-teal/30">
                     {hero.metrics.map((metric) => (
                         <Metric key={metric.label} label={metric.label} value={metric.value} className="py-2 text-center text-background" />
                     ))}
@@ -22,8 +22,8 @@ export function Trust() {
                     />
                     <div className="grid gap-5 sm:grid-cols-2">
                         {trustSection.items.map((item) => (
-                            <div key={item.title} className="border border-primary/25 bg-primary/10 p-6 backdrop-blur">
-                                <item.icon className="mb-4 h-6 w-6 text-primary" />
+                            <div key={item.title} className="border border-logo-teal/25 bg-logo-teal/10 p-6 backdrop-blur">
+                                <item.icon className="mb-4 h-6 w-6 text-logo-teal" />
                                 <h3 className="text-lg font-semibold tracking-tight text-background">{item.title}</h3>
                             </div>
                         ))}

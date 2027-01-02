@@ -32,9 +32,9 @@ export function Header() {
                 </nav>
 
                 {/* Mobile Menu & CTA */}
-                <div className="flex shrink-0 items-center gap-2">
+                <div className="flex shrink-0 items-center lg:hidden">
                     <Sheet open={open} onOpenChange={setOpen}>
-                        <SheetTrigger asChild className="lg:hidden">
+                        <SheetTrigger asChild>
                             <Button variant="ghost" size="icon" aria-label={navigation.menuLabel}>
                                 <Menu className="h-5 w-5" />
                             </Button>
@@ -71,9 +71,6 @@ export function Header() {
                             </Link>
                         </SheetContent>
                     </Sheet>
-                    <Link href="/#kontakt" className={cn(buttonVariants({ variant: "default" }), "rounded-full px-5 hidden lg:inline-flex")}>
-                        {navigation.cta}
-                    </Link>
                 </div>
             </Container>
         </header>
