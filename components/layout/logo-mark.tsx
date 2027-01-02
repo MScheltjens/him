@@ -5,7 +5,7 @@ import { site } from "@/data/site";
 export function LogoMark() {
     return (
         // Container units keep the tagline aligned with the wordmark inside the SVG at any width.
-        <span className="@container relative block w-65 max-w-full">
+        <span className="@container relative block w-54 max-w-full sm:w-60 lg:w-65">
             <Image
                 src="/logo/logo-header-hell.svg"
                 alt={site.logoAlt}
