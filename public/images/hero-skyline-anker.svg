@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3000 1300" preserveAspectRatio="xMaxYMax slice" xmlns:c2pa="http://c2pa.org/manifest">
 <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3e9ee"/><stop offset=".75" stop-color="#f3f4f1"/></linearGradient><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5d1d8"/><stop offset="1" stop-color="#9cc0ca"/></linearGradient></defs>
 <rect width="3000" height="1300" fill="url(#s)"/>
-<g opacity=".12" transform="translate(2610 455) scale(1.95) translate(-600 -726)"><g transform="translate(11 0)">
+<style>@media (max-width:1399px){#anker{transform:translate(2520px,570px) scale(1.85) translate(-600px,-726px)}}</style>
+<g id="anker" opacity=".12" transform="translate(2240 490) scale(1.85) translate(-600 -726)"><g transform="translate(11 0)">
 <path d="M513 825L715 630" fill="none" stroke="#e3eff1" stroke-width="39" stroke-linecap="round" stroke-linejoin="round" /><path d="M513 825L715 630" fill="none" stroke="#4f8798" stroke-width="27" stroke-linecap="round" stroke-linejoin="round" /><path d="M532 814L705 647M524 797L560 762" fill="none" stroke="#e3eff1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
 <circle cx="513" cy="825" r="8.5" fill="#e3eff1"/>
 <path d="M673 580L680 573L723 577L760 612V623L772 627L787 643L762 667L745 648L737 642L727 641L705 617Z" fill="#4f8798" stroke="#e3eff1" stroke-width="6" stroke-linejoin="round"/>

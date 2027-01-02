@@ -26,20 +26,20 @@ export function Hero() {
                         {hero.badge}
                     </Badge>
                     <div className="space-y-5 short:space-y-4">
-                        <h1 className="max-w-3xl font-semibold tracking-tight text-secondary text-4xl md:text-5xl lg:text-7xl short:text-6xl">
-                            {hero.title} <br /> <span className="text-primary lg:whitespace-nowrap">{hero.titleHighlight}</span>
+                        <h1 className="max-w-3xl font-semibold tracking-tight text-secondary text-4xl md:text-5xl lg:text-7xl short:text-5xl">
+                            {hero.title} <span className="mt-3 block text-[0.6em] font-medium text-secondary/70">{hero.titleHighlight}</span>
                         </h1>
-                        <p className="max-w-2xl text-lg leading-8 text-muted-foreground sm:text-xl">
+                        <p className="max-w-2xl text-pretty text-lg leading-8 text-muted-foreground sm:text-xl">
                             {hero.text}
                         </p>
                     </div>
                     <div className="flex flex-col gap-3 sm:flex-row">
-                        <Link href="#kontakt" className={cn(buttonVariants({ size: "lg" }), "px-6 text-base")}>
+                        <Link href="#kontakt" className={cn(buttonVariants({ size: "lg" }), "px-6 text-base shadow-md")}>
                             {hero.primaryCta} <ArrowRight className="ml-2 h-4 w-4" />
                         </Link>
                         <Link
                             href="#leistungen"
-                            className={cn(buttonVariants({ size: "lg", variant: "outline" }), "border-2 border-primary/50 px-6 text-base hover:bg-primary/10")}
+                            className={cn(buttonVariants({ size: "lg", variant: "outline" }), "border-secondary/30 bg-card px-6 text-base shadow-md hover:border-accent hover:bg-accent hover:text-accent-foreground")}
                         >
                             {hero.secondaryCta}
                         </Link>

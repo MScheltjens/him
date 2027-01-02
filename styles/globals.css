@@ -31,7 +31,10 @@
   --color-harbor-600: #0b5570;
 
   --color-safety-400: #ff8a3d;
-  --color-safety-500: #e8590c;
+  --color-safety-500: #b4572b;
+
+  /* Light teal from the logo, for accents on navy */
+  --color-logo-teal: #7fb0b3;
 
   /* Map legacy blue utilities to harbor tones */
   --color-blue-50:  #eef6f8;
@@ -56,33 +59,33 @@
   /* Brand — hafen, beton, werf */
   --brand-charcoal: #2e2924;
   --brand-charcoal-dark: #1c1916;
-  --brand-harbor: #0f6e8c;
   --brand-harbor-dark: #051b24;
-  --brand-safety: #e8590c;
+  --brand-safety: #b4572b;
   --brand-fog: #f6f4f1;
+  --brand-navy: #15314a; /* logo colour */
 
   /* Base */
   --background: oklch(0.97 0.006 75);
-  --foreground: oklch(0.22 0.015 75);
+  --foreground: var(--brand-navy);
 
   /* Surfaces */
   --card: oklch(0.99 0.003 75);
-  --card-foreground: oklch(0.22 0.015 75);
+  --card-foreground: var(--brand-navy);
 
   --popover: oklch(0.99 0.003 75);
-  --popover-foreground: oklch(0.22 0.015 75);
+  --popover-foreground: var(--brand-navy);
 
-  /* Harbor teal — hoofdaccent, CTA's, links */
-  --primary: var(--brand-harbor);
+  /* Logo navy: the one blue for buttons, links, focus */
+  --primary: var(--brand-navy);
   --primary-foreground: #ffffff;
 
-  /* Donker beton — koppen, navigatie, titels */
-  --secondary: var(--brand-charcoal);
+  /* Logo navy: headings, navigation, titles */
+  --secondary: var(--brand-navy);
   --secondary-foreground: #f7f6f4;
 
   /* Safety oranje — veiligheidskleur, kleine accenten */
   --accent: var(--brand-safety);
-  --accent-foreground: #1c1916;
+  --accent-foreground: #ffffff;
 
   /* Muted / UI */
   --muted: oklch(0.94 0.008 75);
@@ -95,11 +98,11 @@
   /* Borders / inputs / focus */
   --border: oklch(0.88 0.012 75);
   --input: oklch(0.88 0.012 75);
-  --ring: var(--brand-harbor);
+  --ring: var(--brand-navy);
 
   /* Charts */
   --chart-1: var(--brand-charcoal);
-  --chart-2: var(--brand-harbor);
+  --chart-2: var(--brand-navy);
   --chart-3: oklch(0.45 0.03 75);
   --chart-4: var(--brand-safety);
   --chart-5: oklch(0.55 0.06 60);
@@ -109,12 +112,12 @@
   /* Sidebar */
   --sidebar: oklch(0.975 0.005 75);
   --sidebar-foreground: oklch(0.22 0.015 75);
-  --sidebar-primary: var(--brand-harbor);
+  --sidebar-primary: var(--brand-navy);
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: oklch(0.94 0.008 75);
   --sidebar-accent-foreground: oklch(0.22 0.015 75);
   --sidebar-border: oklch(0.88 0.012 75);
-  --sidebar-ring: var(--brand-harbor);
+  --sidebar-ring: var(--brand-navy);
 }
 
 .dark {
@@ -286,8 +289,8 @@
   .brand-gradient {
     background-image: linear-gradient(
       135deg,
-      var(--brand-charcoal-dark) 0%,
-      var(--brand-charcoal) 100%
+      #0e2234 0%,
+      var(--brand-navy) 100%
     );
   }
 
@@ -295,7 +298,7 @@
     background-image: linear-gradient(
       135deg,
       var(--brand-safety) 0%,
-      #ff8a3d 100%
+      #c9703f 100%
     );
   }
 
