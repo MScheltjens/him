@@ -77,10 +77,6 @@ export default function DatenschutzPage() {
                         20459 Hamburg
                     </p>
                 </section>
-
-                <p className="text-xs text-muted-foreground/70">
-                    Diese Seite ist ein Platzhalter und ersetzt keine rechtliche Prüfung. Bitte die markierten Angaben vor Veröffentlichung vervollständigen, idealerweise mit rechtlicher Beratung.
-                </p>
             </Container>
         </main>
     );

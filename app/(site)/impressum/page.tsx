@@ -57,10 +57,6 @@ export default function ImpressumPage() {
                         {legal.street}, {legal.postalCity}
                     </p>
                 </section>
-
-                <p className="text-xs text-muted-foreground/70">
-                    Diese Seite ist ein Platzhalter und ersetzt keine rechtliche Prüfung. Bitte die markierten Angaben vor Veröffentlichung vervollständigen.
-                </p>
             </Container>
         </main>
     );
