@@ -47,6 +47,8 @@
 }
 
 @custom-variant dark (&:is(.dark *));
+/* Laptop screens: wide, but too low for the regular hero spacing */
+@custom-variant short (@media (min-width: 64rem) and (max-height: 50rem));
 
 :root {
   --font-sans: "Inter", sans-serif;
