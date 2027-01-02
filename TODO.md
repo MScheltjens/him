@@ -40,7 +40,7 @@ records depend on the host.
 
 **Go-live (one PR, only `data/site.ts`)**
 
-- [ ] Fill in `site.phone` and `legal`.
+- [x] Fill in `site.phone` and `legal`.
 - [ ] Set `allowIndexing = true`.
 - [ ] Check that the `launch-ready` job is green, then merge.
 - [ ] Set `RESEND_FROM_EMAIL` in Netlify (once Resend shows the domain as
@@ -59,20 +59,12 @@ records depend on the host.
 
 Impressum and Datenschutz read from `legal` in `data/site.ts`.
 
-- [ ] Full legal name, street, postal code and city.
-- [ ] Real phone number (`+49 40 12345678` is a placeholder; shown in the contact
-      section, Impressum, Datenschutz and JSON-LD).
-- [ ] Legal form (Einzelunternehmen, GmbH, ...): decides what the Impressum must
-      state, and whether "Geschäftsführer" in the copy is correct.
-- [ ] Umsatzsteuer-ID and Handelsregister, or "none" (set to `null` to hide).
 - [ ] Confirm the contact email `t.schneider@him-schneider.de` receives mail.
-- [ ] Confirm the business seat is in Hamburg (the Datenschutz text names the
-      Hamburg supervisory authority).
 - [ ] Display name: the logo says "HIM Schneider", titles and copy say
       "HIM - Schneider".
 - [ ] Approve or replace the site copy in `data/site.ts`. It is AI-written from
       the LinkedIn profile: tagline, about text, services, service area,
-      strengths, FAQ, "seit März 2024" and hero metrics.
+      strengths, FAQ, "seit März 2024", "Inhaber" and hero metrics.
 - [ ] Own photos for gallery and banner, if any (now Unsplash, labelled as
       Symbolbilder).
 - [ ] May the postal address also go into the `LocalBusiness` JSON-LD in
@@ -94,7 +86,7 @@ Impressum and Datenschutz read from `legal` in `data/site.ts`.
 ## Other open items (not blocking go-live)
 
 - [ ] Have a lawyer or legal text generator review the Datenschutzerklärung and
-      check the data-processing agreements with Netlify and Resend (both still
+      check the data-processing agreements with Netlify, Resend and Google Workspace (Netlify and Resend both still
       listed at dataprivacyframework.gov).
 - [ ] Bump `packageManager` to pnpm 12.10.0 or later: `pnpm audit` reports a
       critical advisory for the pinned 12.8.1.
